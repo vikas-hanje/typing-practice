@@ -1,3 +1,23 @@
-fn main() {
-    println!("Hello, world!");
+mod app;
+mod engine;
+mod theme;
+mod words;
+
+use app::TypingApp;
+use eframe::egui;
+
+fn main() -> Result<(), eframe::Error> {
+    let options = eframe::NativeOptions {
+        viewport: egui::ViewportBuilder::default()
+            .with_inner_size([1000.0, 600.0])
+            .with_min_inner_size([800.0, 500.0])
+            .with_title("typing practice"),
+        ..Default::default()
+    };
+
+    eframe::run_native(
+        "typing-practice",
+        options,
+        Box::new(|cc| Ok(Box::new(TypingApp::new(cc)))),
+    )
 }
