@@ -6,3 +6,15 @@ edition = "2021"
 [dependencies]
 eframe = "0.31.0"
 rand = "0.8"
+
+[package.metadata.packager]
+product-name = "Minimal Typing"
+identifier = "com.yourname.typingpractice"
+out-dir = "./dist"
+binaries-dir = "./target/release"
+before-packaging-command = "cargo build --release"
+icons = ["assets/icon-512.png"]
+
+[[package.metadata.packager.binaries]]
+path = "typing-practice"
+main = true
