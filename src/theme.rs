@@ -29,14 +29,14 @@ impl Theme {
 
     pub fn light() -> Self {
         Self {
-            bg: egui::Color32::from_rgb(0xFA, 0xFA, 0xFA),
-            untyped: egui::Color32::from_rgb(0xBD, 0xBD, 0xBD),
-            correct: egui::Color32::from_rgb(0x33, 0x33, 0x33),
+            bg: egui::Color32::from_rgb(0xF4, 0xF1, 0xE8),
+            untyped: egui::Color32::from_rgb(0x91, 0x8E, 0x84),
+            correct: egui::Color32::from_rgb(0x34, 0x36, 0x31),
             incorrect: egui::Color32::from_rgb(0xE4, 0x56, 0x49),
-            accent: egui::Color32::from_rgb(0x40, 0x78, 0xF2), // Blue
-            outline: egui::Color32::from_rgb(0xE0, 0xE0, 0xE0),
-            key_bg: egui::Color32::from_rgb(0xEE, 0xEE, 0xEE),
-            key_active: egui::Color32::from_rgb(0x40, 0x78, 0xF2),
+            accent: egui::Color32::from_rgb(0x2F, 0x75, 0x68),
+            outline: egui::Color32::from_rgb(0xD8, 0xD4, 0xCA),
+            key_bg: egui::Color32::from_rgb(0xE9, 0xE6, 0xDE),
+            key_active: egui::Color32::from_rgb(0x2F, 0x75, 0x68),
             is_dark: false,
         }
     }
@@ -48,14 +48,14 @@ pub fn setup_visuals(ctx: &egui::Context, theme: &Theme) {
     } else {
         egui::Visuals::light()
     };
-    
+
     visuals.panel_fill = theme.bg;
     visuals.window_fill = theme.bg;
     visuals.widgets.noninteractive.bg_fill = theme.bg;
     visuals.widgets.inactive.bg_fill = theme.bg;
     visuals.widgets.hovered.bg_fill = theme.bg;
     visuals.widgets.active.bg_fill = theme.bg;
-    
+
     visuals.widgets.noninteractive.bg_stroke = egui::Stroke::NONE;
     visuals.widgets.inactive.bg_stroke = egui::Stroke::NONE;
     visuals.widgets.hovered.bg_stroke = egui::Stroke::NONE;

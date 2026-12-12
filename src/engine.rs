@@ -62,14 +62,20 @@ impl Engine {
         }
 
         if self.user_input.len() < self.target_text.len() {
-            let target_char = self.target_text.chars().nth(self.user_input.len()).unwrap();
-            
+            let Some(target_char) = self
+                .target_text
+                .chars()
+                .nth(self.user_input.chars().count())
+            else {
+                return;
+            };
+
             if c == target_char {
                 self.correct_chars_typed += 1;
             } else {
                 self.errors += 1;
             }
-            
+
             self.user_input.push(c);
             self.total_chars_typed += 1;
 
@@ -145,8 +151,10 @@ impl Engine {
         if elapsed == 0.0 {
             return 0.0;
         }
-        
-        let final_correct = self.user_input.chars()
+
+        let final_correct = self
+            .user_input
+            .chars()
             .zip(self.target_text.chars())
             .filter(|(u, t)| u == t)
             .count();
@@ -195,7 +203,7 @@ mod tests {
         engine.push_char('r');
         engine.push_char('l');
         engine.push_char('d');
-        
+
         assert_eq!(engine.state, TypingState::Finished);
     }
 
@@ -209,10 +217,10 @@ mod tests {
         engine.push_char('q');
         engine.push_char('u');
         engine.push_char('i');
-        
+
         engine.pop_word();
         assert_eq!(engine.user_input, "the ");
-        
+
         engine.push_char('q');
         engine.push_char('u');
         engine.pop_word();

@@ -72,3 +72,20 @@ Modifications:
 2. create out-line where the words get displayed, to highlight the section.
 3. after the session is over, when the result is displayed, print the result in the middle of horozontal screen instead of at very left of the display.
 4. add a visual cursor while in a session to know where the cursor is currently.
+
+PROMPT - 3
+
+I tested it again and you have successfully implemented all the modifications.
+
+1. But the alignment of the things is not right.
+the dark and white toggle button is in the middle of the app, which i asked to put at very edge of the screen (top right, opposite of selectors). now only move the button horozontally to apps very right edge, vertically its fine.
+
+2. The continuous generation/ adding of words is working fine but the section outline is expanding when a new line gets added. so make the words section scrollable and make the section outline fixed at a position(current is fine), and make it a bit bigger.
+
+3. The on display keyboard is fine just adjust the alignment to keep it below word section. make it look appear in the bottom half of the screen. and add outline to it as well similar to word section.
+
+4. In the result screen hide the on display keyboard. the stats are getting displayed in the middle but they are slighty off the mid, which is annoying. make them come exactly in the middle. exacly below the text "result". and add outline to them as well.
+
+Bugs:
+
+1. for some reason while practising in 15 word count mode, the 'space' key is acting as reset button. fix it. and also keep only 'tab' button to reset instead of 'esc' and 'tab'.
