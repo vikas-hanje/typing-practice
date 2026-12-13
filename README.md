@@ -26,4 +26,4 @@ cargo test
 
 The package is for 64-bit x86 Linux (`amd64`).
 
-*This ia a vibe coded project.*
+*This is a vibe coded project.*
